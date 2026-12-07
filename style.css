@@ -1,0 +1,298 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101b19;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 48px;
+    color: #ffd700;
+    letter-spacing: 6px;
+}
+
+header p {
+    color: #c9d8ce;
+    margin-top: 8px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px auto;
+}
+
+.score-box {
+    background: #253c32;
+    padding: 15px 35px;
+    border-radius: 12px;
+    min-width: 170px;
+    border: 2px solid #527b60;
+}
+
+.score-box h2 {
+    font-size: 18px;
+}
+
+.score-box p {
+    font-size: 32px;
+    color: #ffd700;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.score-box small {
+    color: #c9d8ce;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    background: #263b31;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+#turn {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.table {
+    background: radial-gradient(ellipse, #267348, #12452c);
+    border: 8px solid #633b20;
+    border-radius: 30px;
+    min-height: 540px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: 0 10px 25px #0008;
+}
+
+.table h3 {
+    margin-bottom: 12px;
+    color: #e5f5e9;
+}
+
+.hand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 115px;
+    flex-wrap: wrap;
+}
+
+/* Playing cards */
+
+.card {
+    width: 75px;
+    height: 110px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 2px 4px 8px #0005;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Missing image warning */
+
+.missing-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    padding: 5px;
+}
+
+/* Player cards */
+
+.player .card {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.player .card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 10px 15px #0008;
+}
+
+.player .card:active {
+    transform: translateY(-5px);
+}
+
+/* Computer cards */
+
+.opponent .card {
+    cursor: default;
+}
+
+/* Centre pile */
+
+.middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 160px;
+}
+
+.centre-pile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 110px;
+}
+
+.centre-pile .card {
+    animation: cardAppear 0.25s ease;
+}
+
+.pile-count {
+    color: #e5f5e9;
+    font-size: 14px;
+}
+
+.message {
+    background: #0b3320;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: #ffe68a;
+    min-height: 43px;
+    max-width: 95%;
+}
+
+/* Buttons */
+
+.controls {
+    margin: 25px;
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    background: #e6ae22;
+    color: #182319;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffd45b;
+    transform: scale(1.05);
+}
+
+/* Game over */
+
+.game-over {
+    background: #253c32;
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+.game-over h2 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.game-over p {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    color: #9db9a5;
+    padding: 20px;
+}
+
+/* Card animation */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .table {
+        padding: 15px 5px;
+    }
+
+    .card {
+        width: 55px;
+        height: 82px;
+    }
+
+    .hand {
+        gap: 5px;
+    }
+
+    .score-box {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 5px;
+    }
+
+    .game-info {
+        font-size: 13px;
+    }
+}
