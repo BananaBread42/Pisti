@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,14 @@
 </head>
 
 <body>
+    <a class="back-button" href="https://bananabread42.github.io/Hompage/">
+        &larr; Back
+    </a>
 
     <div class="game-container">
 
         <header>
-            <h1> Pisti</h1>
+            <h1>PİŞTİ</h1>
             <p>Match the cards. Capture the pile. Win the game!</p>
         </header>
 
@@ -41,7 +44,7 @@
         <main class="table">
 
             <div class="opponent">
-                <h3> Computer's hand</h3>
+                <h3>Computer's hand</h3>
                 <div id="computer-hand" class="hand"></div>
             </div>
 
@@ -54,7 +57,7 @@
                 <div id="pile-count" class="pile-count"></div>
 
                 <div id="message" class="message">
-                    Choose a card to start playing!
+                    Your turn! Choose a card to play.
                 </div>
 
             </div>
@@ -70,8 +73,8 @@
         </main>
 
         <div class="controls">
-            <button id="restart-button" onclick="startGame()">
-                ↻ Restart Game
+            <button onclick="startGame()">
+                Restart Game
             </button>
         </div>
 
@@ -96,4 +99,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
